@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'THREE_TO_FIVE_VERSION', '2.0.0' );
+define( 'THREE_TO_FIVE_VERSION', '2.1.0' );
 define( 'THREE_TO_FIVE_DIR', get_template_directory() );
 define( 'THREE_TO_FIVE_URI', get_template_directory_uri() );
 
@@ -22,6 +22,7 @@ require_once THREE_TO_FIVE_DIR . '/inc/legacy.php';
 require_once THREE_TO_FIVE_DIR . '/inc/block-markup.php';
 require_once THREE_TO_FIVE_DIR . '/inc/sections.php';
 require_once THREE_TO_FIVE_DIR . '/inc/migrate.php';
+require_once THREE_TO_FIVE_DIR . '/inc/pledge.php';
 
 /**
  * Theme setup

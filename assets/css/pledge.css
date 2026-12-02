@@ -1,0 +1,239 @@
+/* Pledge form and counter. */
+
+.pledge {
+    max-width: 720px;
+    margin: 0 auto;
+    background: #fff;
+    color: var(--color-text, #333);
+    border-radius: 8px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+    padding: 2rem;
+    text-align: left;
+}
+
+.pledge__form[hidden],
+.pledge__success[hidden],
+.pledge__error[hidden],
+.pledge-count[hidden] {
+    display: none !important;
+}
+
+.pledge__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.pledge__row--address {
+    grid-template-columns: 3fr 2fr;
+}
+
+.pledge__field {
+    margin: 0 0 1rem;
+}
+
+.pledge__field label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 0.35rem;
+}
+
+.pledge__optional {
+    font-weight: 400;
+    color: var(--color-text-light, #666);
+}
+
+.pledge__field input {
+    width: 100%;
+    font: inherit;
+    font-size: 1rem;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid #c8cdd3;
+    border-radius: 4px;
+    background: #fff;
+    color: inherit;
+}
+
+.pledge__field input:focus,
+.pledge__check input:focus-visible {
+    outline: 3px solid var(--color-secondary, #e85900);
+    outline-offset: 1px;
+    border-color: var(--color-secondary, #e85900);
+}
+
+.pledge__hint {
+    margin: -0.5rem 0 1.25rem;
+    font-size: 0.875rem;
+    color: var(--color-text-light, #666);
+}
+
+.pledge__checks {
+    margin: 0.5rem 0 1.5rem;
+    display: grid;
+    gap: 0.65rem;
+}
+
+.pledge__check {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    cursor: pointer;
+    line-height: 1.4;
+}
+
+.pledge__check input {
+    width: 1.15rem;
+    height: 1.15rem;
+    margin-top: 0.1rem;
+    flex-shrink: 0;
+    accent-color: var(--color-secondary, #e85900);
+}
+
+.pledge__submit {
+    width: 100%;
+    font-family: inherit;
+}
+
+.pledge__submit.is-busy {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+.pledge__privacy {
+    margin: 1rem 0 0;
+    font-size: 0.8rem;
+    color: var(--color-text-light, #666);
+    text-align: center;
+}
+
+.pledge__error {
+    margin-bottom: 1.25rem;
+    padding: 0.85rem 1rem;
+    border-left: 4px solid #b42318;
+    background: #fef3f2;
+    color: #7a1a12;
+    border-radius: 4px;
+}
+
+.pledge__success {
+    text-align: center;
+    padding: 1.5rem 0.5rem;
+}
+
+.pledge__success:focus {
+    outline: none;
+}
+
+.pledge__success-title {
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: 1.75rem;
+    color: var(--color-primary, #070030);
+    margin: 0 0 0.5rem;
+}
+
+.pledge__trap {
+    position: absolute !important;
+    left: -9999px !important;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+/* Counter */
+
+.pledge-count {
+    max-width: 720px;
+    margin: 0 auto 1.5rem;
+    text-align: center;
+}
+
+.pledge-count__line {
+    margin: 0 0 0.5rem;
+    font-size: 1.15rem;
+}
+
+.pledge-count__number {
+    display: inline-block;
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: 2.5rem;
+    line-height: 1;
+    color: var(--color-secondary, #e85900);
+    margin-right: 0.35rem;
+    vertical-align: -0.15em;
+}
+
+.pledge-count__bar {
+    height: 12px;
+    background: rgba(127, 127, 127, 0.25);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.pledge-count__fill {
+    display: block;
+    height: 100%;
+    background: var(--color-secondary, #e85900);
+    border-radius: 999px;
+    transition: width 0.6s ease;
+}
+
+.pledge-count__goal {
+    margin: 0.4rem 0 0;
+    font-size: 0.875rem;
+    opacity: 0.8;
+}
+
+/* Section pattern */
+
+.pledge-section {
+    background: var(--color-primary, #070030);
+    color: #fff;
+}
+
+.pledge-section h2,
+.pledge-section p {
+    color: #fff;
+}
+
+.pledge-section .pledge p,
+.pledge-section .pledge label {
+    color: var(--color-text, #333);
+}
+
+.pledge-section .pledge .pledge__hint,
+.pledge-section .pledge .pledge__privacy,
+.pledge-section .pledge .pledge__optional {
+    color: var(--color-text-light, #666);
+}
+
+.pledge-section .pledge .pledge__success-title {
+    color: var(--color-primary, #070030);
+}
+
+.pledge-section .pledge__error {
+    color: #7a1a12;
+}
+
+@media (max-width: 600px) {
+    .pledge {
+        padding: 1.25rem;
+    }
+
+    .pledge__row,
+    .pledge__row--address {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
+
+.pledge-section__title {
+    margin-bottom: 0.75rem;
+}
+
+.pledge-section__intro {
+    max-width: 640px;
+    margin: 0 auto 2rem;
+    font-size: 1.1rem;
+    opacity: 0.92;
+}
