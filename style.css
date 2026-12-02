@@ -1,12 +1,12 @@
 /*
 Theme Name: 3 to 5
-Theme URI: https://example.com/3to5
+Theme URI: https://lewiscounty3to5.com
 Author: Campaign Team
-Author URI: https://example.com
+Author URI: https://lewiscounty3to5.com
 Description: A single-page theme for the Lewis County 3 to 5 ballot initiative campaign. Expand the County Commission from 3 to 5 members.
-Version: 1.0.0
-Requires at least: 6.0
-Tested up to: 6.5
+Version: 2.0.0
+Requires at least: 6.5
+Tested up to: 7.1
 Requires PHP: 7.4
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -1614,5 +1614,392 @@ img {
     .hero__title,
     .action h2 {
         color: black;
+    }
+}
+
+/* ==========================================================================
+   Block editor front page
+   The front page is built from core blocks (Group, Cover, Buttons, Quote,
+   Details...). These rules map those blocks onto the styles above so the
+   page looks the same as the old Customizer layout.
+   ========================================================================== */
+
+/* Classic themes wrap Group contents in an extra div. Let grids and flex
+   rows see the blocks inside it directly. */
+.wp-block-group__inner-container {
+    display: contents;
+}
+
+section[id],
+.wp-block-cover[id] {
+    scroll-margin-top: 80px;
+}
+
+.wp-block-image,
+.wp-block-quote,
+.wp-block-embed {
+    margin: 0;
+}
+
+/* Buttons
+   -------------------------------------------------------------------------- */
+
+.wp-block-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+}
+
+.wp-block-button__link {
+    display: inline-block;
+    padding: 1rem 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: none;
+    border-radius: 4px;
+    border: 2px solid var(--color-secondary);
+    background-color: var(--color-secondary);
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.wp-block-button__link:hover,
+.wp-block-button__link:focus {
+    background-color: transparent;
+    color: var(--color-secondary);
+}
+
+.wp-block-button.is-style-outline > .wp-block-button__link {
+    background-color: transparent;
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+    padding: 1rem 2rem;
+}
+
+.wp-block-button.is-style-outline > .wp-block-button__link:hover,
+.wp-block-button.is-style-outline > .wp-block-button__link:focus {
+    background-color: var(--color-primary);
+    color: white;
+}
+
+/* Outline buttons on dark backgrounds (hero, take action, footer) */
+.wp-block-cover .wp-block-button.is-style-outline > .wp-block-button__link,
+.site-footer .wp-block-button.is-style-outline > .wp-block-button__link {
+    color: white;
+    border-color: white;
+}
+
+.wp-block-cover .wp-block-button.is-style-outline > .wp-block-button__link:hover,
+.wp-block-cover .wp-block-button.is-style-outline > .wp-block-button__link:focus,
+.site-footer .wp-block-button.is-style-outline > .wp-block-button__link:hover,
+.site-footer .wp-block-button.is-style-outline > .wp-block-button__link:focus {
+    background-color: white;
+    color: var(--color-primary);
+}
+
+.wp-block-button.is-style-donate > .wp-block-button__link {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: white;
+    white-space: nowrap;
+}
+
+.wp-block-button.is-style-donate > .wp-block-button__link:hover,
+.wp-block-button.is-style-donate > .wp-block-button__link:focus {
+    background-color: transparent;
+    color: var(--color-primary);
+}
+
+.wp-block-button.is-style-accent > .wp-block-button__link {
+    padding: 0.75rem 1.5rem;
+    font-size: 0.875rem;
+}
+
+/* Hero (Cover block)
+   -------------------------------------------------------------------------- */
+
+.wp-block-cover.hero {
+    min-height: 100vh;
+    padding: 80px 0 0;
+    color: white;
+}
+
+.wp-block-cover.hero:has(.hero__video) {
+    min-height: auto;
+    padding-top: 100px;
+    padding-bottom: var(--spacing-xl);
+}
+
+.wp-block-cover.hero::before,
+.wp-block-cover.action::before {
+    display: none;
+}
+
+.wp-block-cover .wp-block-cover__inner-container {
+    width: 100%;
+    color: inherit;
+}
+
+.hero__content {
+    margin: 0 auto;
+}
+
+.hero__buttons {
+    justify-content: center;
+}
+
+.hero__buttons .wp-block-button__link {
+    padding: 1.25rem 2.5rem;
+    font-size: 1.125rem;
+}
+
+.hero__video {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero__video .wp-block-embed__wrapper {
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Donation stripe
+   -------------------------------------------------------------------------- */
+
+.donation-stripe__text p.donation-stripe__icon {
+    font-size: 1.5rem;
+    color: var(--color-primary);
+    flex-shrink: 0;
+}
+
+.donation-stripe__inner .wp-block-buttons {
+    flex-shrink: 0;
+}
+
+/* Reasons and quotes
+   -------------------------------------------------------------------------- */
+
+.reason-card__icon {
+    line-height: 1;
+}
+
+.quote-card p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-text);
+    font-style: italic;
+    margin: 0 0 var(--spacing-sm);
+    padding-top: 4px;
+    position: relative;
+    z-index: 1;
+}
+
+.quote-card cite {
+    display: block;
+    font-style: normal;
+    font-weight: 600;
+    color: var(--color-primary);
+    font-size: 0.9375rem;
+}
+
+/* Take action (Cover block)
+   -------------------------------------------------------------------------- */
+
+.wp-block-cover.action {
+    min-height: 0;
+    display: block;
+    padding-left: 0;
+    padding-right: 0;
+    color: white;
+}
+
+.action__grid {
+    counter-reset: action-step;
+}
+
+.wp-block-group.action-step::before {
+    counter-increment: action-step;
+    content: counter(action-step);
+    width: 50px;
+    height: 50px;
+    background-color: var(--color-secondary);
+    color: var(--color-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0 auto var(--spacing-sm);
+}
+
+.action-step .wp-block-buttons {
+    justify-content: center;
+}
+
+/* FAQ (Details blocks)
+   -------------------------------------------------------------------------- */
+
+.wp-block-details.faq-item summary {
+    padding: var(--spacing-md) 0;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.wp-block-details.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.wp-block-details.faq-item summary::after {
+    content: '+';
+    font-size: 1.5rem;
+    transition: transform 0.3s ease;
+}
+
+.wp-block-details.faq-item[open] summary::after {
+    transform: rotate(45deg);
+}
+
+.wp-block-details.faq-item[open] {
+    padding-bottom: var(--spacing-md);
+}
+
+.wp-block-details.faq-item > :not(summary) {
+    color: var(--color-text-light);
+}
+
+/* Contact
+   -------------------------------------------------------------------------- */
+
+p.contact__item {
+    display: block;
+}
+
+.contact__volunteer .wp-block-buttons {
+    margin-top: var(--spacing-sm);
+}
+
+.wp-block-social-links.social-links {
+    padding: 0;
+    list-style: none;
+}
+
+.wp-block-social-links.social-links .wp-social-link {
+    margin: 0;
+}
+
+.wp-block-social-links.is-style-logos-only.social-links .wp-social-link a {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background-color: var(--color-primary);
+    color: white;
+}
+
+.wp-block-social-links.social-links .wp-social-link svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Footer (Site Footer synced pattern)
+   -------------------------------------------------------------------------- */
+
+.site-footer .wp-block-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.site-footer .footer__links .wp-block-buttons {
+    margin-top: var(--spacing-sm);
+}
+
+.site-footer .footer__links .wp-block-button__link {
+    padding: 0.75rem 1.5rem;
+    font-size: 0.875rem;
+    color: white;
+}
+
+.site-footer .footer__links .wp-block-button__link:hover,
+.site-footer .footer__links .wp-block-button__link:focus {
+    background-color: white;
+    border-color: white;
+    color: var(--color-secondary);
+}
+
+.footer__donate .wp-block-button__link {
+    padding: 0.875rem 2rem;
+}
+
+.footer__donate .wp-block-buttons {
+    justify-content: center;
+}
+
+.footer__donate .wp-block-button__link {
+    background-color: white;
+    border-color: white;
+    color: var(--color-primary);
+}
+
+.footer__donate .wp-block-button__link:hover,
+.footer__donate .wp-block-button__link:focus {
+    background-color: var(--color-secondary);
+    border-color: var(--color-secondary);
+    color: var(--color-primary);
+}
+
+.footer__paid-for {
+    text-align: center;
+    font-size: 0.875rem;
+    opacity: 0.8;
+    padding-top: var(--spacing-md);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.footer__paid-for + .footer__bottom,
+.site-footer .footer__paid-for ~ .footer__bottom {
+    border-top: 0;
+    padding-top: 0;
+}
+
+@media (max-width: 768px) {
+    .wp-block-cover.hero {
+        padding-top: 70px;
+    }
+
+    .site-footer .wp-block-buttons,
+    .wp-block-social-links.social-links {
+        justify-content: center;
+    }
+
+    .site-footer .wp-block-list {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: var(--spacing-xs) var(--spacing-sm);
+    }
+}
+
+@media (max-width: 480px) {
+    .hero__buttons,
+    .contact__volunteer .wp-block-buttons {
+        flex-direction: column;
+    }
+
+    .hero__buttons .wp-block-button,
+    .hero__buttons .wp-block-button__link,
+    .contact__volunteer .wp-block-button,
+    .contact__volunteer .wp-block-button__link {
+        width: 100%;
+        text-align: center;
     }
 }
