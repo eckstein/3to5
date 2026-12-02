@@ -1,0 +1,41 @@
+/*
+ * Block editor canvas tweaks for the 3 to 5 theme.
+ * style.css is loaded into the editor too; this file only adjusts things
+ * that behave differently while editing.
+ */
+
+/* Show every FAQ answer and every quote while editing. */
+.wp-block-details.faq-item {
+    border-bottom: 1px dashed #ccc;
+}
+
+.quotes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-md);
+}
+
+/* The sticky header is not in the editor, so the hero needs less room. */
+.wp-block-cover.hero {
+    min-height: 0;
+    padding-top: var(--spacing-lg);
+    padding-bottom: var(--spacing-lg);
+}
+
+/* Disable the scroll-in animation start state. */
+.reason-card,
+.action-step,
+.location-card {
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+/* Let sections run full width, as they do on the site. */
+.block-editor-block-list__layout.is-root-container > .wp-block {
+    max-width: none;
+}
+
+/* Center the hero the same way the site does. */
+.wp-block-cover.hero .wp-block-cover__inner-container {
+    text-align: center;
+}

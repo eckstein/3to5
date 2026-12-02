@@ -83,7 +83,8 @@
     }
 
     /**
-     * FAQ Accordion
+     * FAQ Accordion (old Customizer layout only; the block-editor page uses
+     * native Details blocks, which need no script)
      */
     function initFaqAccordion() {
         const faqItems = document.querySelectorAll('.faq-item');
@@ -176,7 +177,8 @@
         const modal = document.getElementById('email-modal');
         if (!modal) return;
 
-        const openButtons = document.querySelectorAll('[data-open-email-modal]');
+        // Buttons in the theme, plus any link to #get-updates added in the editor.
+        const openButtons = document.querySelectorAll('[data-open-email-modal], a[href$="#get-updates"]');
         const closeButtons = document.querySelectorAll('[data-close-email-modal]');
 
         function openModal() {
@@ -246,7 +248,48 @@
     /**
      * Quotes Carousel
      */
+    /**
+     * Turn a block-editor "quotes" group (a Group holding Quote blocks) into
+     * the carousel markup the styles expect. The editor keeps the simple
+     * structure; the extra wrappers and navigation are added here.
+     */
+    function buildQuotesCarousel() {
+        const group = document.querySelector('.quotes');
+        if (!group || group.querySelector('.quotes__carousel')) return;
+
+        const cards = Array.prototype.slice.call(group.querySelectorAll('.quote-card'));
+        if (!cards.length) return;
+
+        const carousel = document.createElement('div');
+        carousel.className = 'quotes__carousel';
+        const track = document.createElement('div');
+        track.className = 'quotes__track';
+        carousel.appendChild(track);
+        cards.forEach(function(card) { track.appendChild(card); });
+
+        // Remove the now-empty inner wrapper the Group block may have added.
+        while (group.firstChild) group.removeChild(group.firstChild);
+        group.appendChild(carousel);
+
+        if (cards.length <= 2) {
+            group.classList.add('quotes--no-scroll');
+            return;
+        }
+
+        const nav = document.createElement('nav');
+        nav.className = 'quotes__nav';
+        nav.setAttribute('aria-label', 'Quote navigation');
+        nav.dataset.totalQuotes = String(cards.length);
+        nav.innerHTML =
+            '<button type="button" class="quotes__arrow quotes__arrow--prev" aria-label="Previous quotes">&#8249;</button>' +
+            '<div class="quotes__dots"></div>' +
+            '<button type="button" class="quotes__arrow quotes__arrow--next" aria-label="Next quotes">&#8250;</button>';
+        group.appendChild(nav);
+    }
+
     function initQuotesCarousel() {
+        buildQuotesCarousel();
+
         const carousel = document.querySelector('.quotes__carousel');
         if (!carousel) return;
 
